@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ArticleRequest;
 use App\Models\Article;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
@@ -46,6 +47,7 @@ class ArticleController extends Controller
                     'title' => $_title,
                     'subtitle' => $_subtitle,
                     'description' => $_description,
+                    'user_id' => Auth::user()->id // prendo l'id dell'utente loggato e lo salvo nella colonna user_id del database
 
                     ]);
                 // fino a qui l'immagine dell'articolo è quella di default inserita nel model
@@ -79,7 +81,14 @@ class ArticleController extends Controller
      */
     public function edit(Article $article)
     {
-        return view('article.edit', compact('article'));
+        // inseriamo un controllo per verificare che l'articolo da modificare appartiene all'utente loggato
+        if($article->user_id == Auth::id()){
+             return view('article.edit', compact('article'));
+        }else{
+        // altrimenti ritorna alla pagina di index con un messaggio
+            return redirect(route('article.index'))->with('message', 'non puoi modificare questo articolo');
+        }
+       
     }
 
     /**
@@ -87,36 +96,47 @@ class ArticleController extends Controller
      */
     public function update(Request $request, Article $article)
     {
-        
-        // se assegna a $img un valore l'utente allo $img viene popolato
-            if ($request->file('img')){
-                $_img = $request
-                        ->file('img') //cattura upload 
-                        ->store('img', 'public'); // salva il file nel percorso 'storage/app/public/img'
-            }else{
-                $_img = $article->img;
-            }
+        // inseriamo un controllo per verificare che l'articolo da modificare appartiene all'utente loggato (proteggiamo la rotta)
+        if($article->user_id == Auth::id()){
+            // se assegna a $img un valore l'utente allo $img viene popolato
+                if ($request->file('img')){
+                    $_img = $request
+                            ->file('img') //cattura upload 
+                            ->store('img', 'public'); // salva il file nel percorso 'storage/app/public/img'
+                }else{
+                    $_img = $article->img;
+                }
 
-        // modifica l'articolo assegnando ai fillable del metodo i nuovi dati attraverso update() che accetta un array (come create())
-        // Aggiorna i dati del request in store(request)
-        $article->update([
-            'title' => $request->input('title'),
-            'subtitle' => $request->input('subtitle'),
-            'description' => $request->input('description'),
-            'img' => $_img
-        ]);
+            // modifica l'articolo assegnando ai fillable del metodo i nuovi dati attraverso update() che accetta un array (come create())
+            // Aggiorna i dati del request in store(request)
+            $article->update([
+                'title' => $request->input('title'),
+                'subtitle' => $request->input('subtitle'),
+                'description' => $request->input('description'),
+                'img' => $_img
+            ]);
+                
             
-           
-            // ritorna alla pagina di index con un messaggio di successo
-            return redirect(route('article.index'))->with('message', 'articolo modificato con successo');
+                // ritorna alla pagina di index con un messaggio di successo
+                return redirect(route('article.index'))->with('message', 'articolo modificato con successo');
+        }else{
+            // altrimenti ritorna alla pagina di index con un messaggio
+            return redirect(route('article.index'))->with('message', 'non puoi modificare questo articolo');
+        }
     }
+    
 
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Article $article)
     {
-        $article->delete();
-        return redirect(route('article.index'))->with('message', 'articolo eliminato con successo');
+        // inseriamo un controllo per verificare che l'articolo da modificare appartiene all'utente loggato (proteggiamo la rotta)
+        if($article->user_id == Auth::id()){
+            $article->delete();
+            return redirect(route('article.index'))->with('message', 'articolo eliminato con successo');
+        }else{
+            return redirect(route('article.index'))->with('message', 'non puoi eliminare questo articolo');
+        }
     }
 }

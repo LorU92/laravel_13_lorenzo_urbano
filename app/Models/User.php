@@ -29,4 +29,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // ONE TO MANY
+    //https://laravel.com/docs/11.x/eloquent-relationships#one-to-one
+
+    // articles - al plurale perché più articoli collegati ad un user
+    public function articles(){
+        // richiamiamo il modello Article e ci ritorna tutti gli articoli collegati a quell'utente
+        return $this->hasMany(Article::class);
+    }
 }

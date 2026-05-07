@@ -10,6 +10,15 @@ class Article extends Model
         'title',
         'subtitle',
         'description',
-        'img'
+        'img',
+        'user_id'
     ];
+
+    
+    //user - al singolare perché ogni prodotto avrà un solo utente collegato     
+    public function user(){
+         return $this->belongsTo(User::class);
+    }             
+
+    // questo metodo ci indica che quando richiamiamo il metodo user() ci ritorna l'utente collegato al prodotto
 }

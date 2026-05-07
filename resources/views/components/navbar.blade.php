@@ -26,7 +26,7 @@
         <li class="nav-item">
           <a class="nav-link" href="#">CIAO {{Auth::user()->name}}</a>
         </li>
-                <li class="nav-item">
+        <li class="nav-item">
           <a class="nav-link" href="{{route('article.create')}}">CREA ARTICOLO</a>
         </li>  
         <li class="nav-item">
@@ -38,6 +38,9 @@
             <button type="submit" class="nav-link" >LOGOUT</button>
           </form>
         </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{route('user.profile')}}">PROFILO</a>
+        </li>  
         @endauth
       </ul>
     </div>

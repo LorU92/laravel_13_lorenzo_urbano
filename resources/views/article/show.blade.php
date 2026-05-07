@@ -5,6 +5,7 @@
                 <div class="col-12 col-md-6">
                     <h1 class="titlearticolo text-center">{{$article->title}}</h1>
                     <h1 class="sottotitlearticolo text-center">{{$article->subtitle}}</h1>
+                    <p class="card-text text-center">Creato da {{$article->user->name}}</p>
                 </div>
             </div>
         </div>

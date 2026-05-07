@@ -20,3 +20,6 @@ Route::get('/article/edit/{article}', [ArticleController::class, 'edit'])->name(
 Route::put('/article/update/{article}',[ArticleController::class, 'update'])->name('article.update')->middleware('auth');
 //rotta parametirca destroy
 Route::delete('/article/destroy/{article}', [ArticleController::class, 'destroy'])->name('article.destroy')->middleware('auth');
+
+// rotta profilo utente
+Route::get('/user/profile', [PublicController::class, 'user'])->name('user.profile')->middleware('auth');
