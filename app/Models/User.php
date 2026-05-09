@@ -34,8 +34,10 @@ class User extends Authenticatable
     //https://laravel.com/docs/11.x/eloquent-relationships#one-to-one
 
     // articles - al plurale perché più articoli collegati ad un user
+    // richiamiamo il modello Article e ci ritorna tutti gli articoli collegati a quell'utente
+    // un utente può avere più articoli, quindi è una relazione one to many
+    // quando richiamiamo il metodo articles() ci ritorna tutti gli articoli collegati a quell'utente
     public function articles(){
-        // richiamiamo il modello Article e ci ritorna tutti gli articoli collegati a quell'utente
         return $this->hasMany(Article::class);
     }
 }

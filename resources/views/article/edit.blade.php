@@ -10,7 +10,6 @@
         </div>
     </header>
     
-
     <!-- codice per mostrare errori di validazioni -->
 
     <x-display-errors></x-display-errors>
@@ -47,6 +46,21 @@
                     <div class="mb-3">
                         <span class="form-label">Immagine attuale</span>
                         <img src="{{ $article->img == 'img/default.jpg' ? asset($article->img) : Storage::url($article->img) }}" alt="nome" width="600" class="img-fluid mx-auto d-block mt-2">
+                    </div>
+                    {{-- CHECKBOX PER I TAG --}}
+                    <div class="mb-3">
+                        @foreach ($tags as $tag)
+                        {{-- con il name catturiamo i tag selezionati quindi un array di tag "tags[]" e asociamo ad ogni checkbox il corrispondente id in modo da passere al controller per il salvataggio il relativo id--}}
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="{{$tag->id}}" id="checkDefault" name="tags[]" 
+                            {{-- tra i tag dell'oggetto articolo (che si vuole modificare) è contenuto quello che stai ciclando?
+                            se si metti il check --}}
+                            @if($article->tags->contains($tag)) checked @endif>
+                            <label class="form-check-label" for="checkDefault">
+                                {{$tag->name}}
+                            </label>
+                        </div>
+                        @endforeach
                     </div>
                     <div class="mb-3">
                         <label for="img" class="form-label">Inserisci immagine</label>

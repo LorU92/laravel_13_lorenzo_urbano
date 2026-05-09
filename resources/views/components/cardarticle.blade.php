@@ -5,6 +5,19 @@
                 <div class="card-body">
                     <h5 class="card-title">{{$article->title}}</h5>
                     <p class="card-subtitlet">{{$article->subtitle}}</p>
+
+                    {{-- TAGS --}}
+                    {{-- $article->tags - restituisce sempre una collezione anche se vuota. 
+                    Quindi se faccio un if con $article->tags mi restituisce sempre true e quindi la condizione è sempre verificata e quindi entra nell'if anche quando non ci sono tag associati all'articolo e quindi mostra un elemento html vuoto.\
+                    isNotEmpty verifica se la collezione contiene almeno un elemento. 
+                    Quindi entra nell'if e viene mostrato questo elemento in html --}}
+                    @if($article->tags->isNotEmpty())
+                        @foreach($article->tags as $tag)
+                            {{-- per ogni tag che il nostro articolo ha mostrami un tag  --}}
+                            <span class="badge text-bg-primary mb-3">{{$tag->name}}</span>
+                        @endforeach
+                    @endif
+
                     {{-- prendi l'oggetto article accedi all'utente associato e preleva la sua proprietà name --}}
                     <p class="card-text">Creato da {{$article->user->name}}</p>
                     <p class="card-text">{{\Illuminate\Support\Str::limit($article->description, 300)}}</p> 

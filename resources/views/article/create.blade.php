@@ -10,7 +10,6 @@
         </div>
     </header>
     
-
     <!-- codice per mostrare errori di validazioni -->
 
     <x-display-message></x-display-message>
@@ -38,6 +37,19 @@
                     <div class="mb-3">
                         <label for="description" class="form-label">Descrizione Articolo</label>
                         <textarea class="form-control" name="description" id="description" cols="30" rows="10"></textarea>
+                    </div>
+                    {{-- CHECKBOX PER I TAG --}}
+                    <div class="mb-3">
+                        @foreach ($tags as $tag)
+                        {{-- con il name catturiamo i tag selezionati quindi un array di tag "tags[]" e asociamo ad ogni checkbox il corrispondente id (value) in modo da passarli al controller per il salvataggio nel pivot con il relativo id--}}
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="{{$tag->id}}" id="checkDefault" name="tags[]">
+                            <label class="form-check-label" for="checkDefault">
+                                {{-- $tag->name significa che stiamo accedendo alla proprietà name dell'oggetto tag --}}
+                                {{$tag->name}}
+                            </label>
+                        </div>
+                        @endforeach
                     </div>
                     <div class="mb-3">
                         <label for="img" class="form-label">Inserisci immagine</label>
